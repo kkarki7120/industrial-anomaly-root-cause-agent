@@ -14,8 +14,6 @@ resources:
     machine_failure_batch_inference:
       name: machine-failure-batch-inference
       parent_path: /Workspace/Users/kkarki7120@gmail.com
-      max_concurrent_runs: 1
-      timeout_seconds: 0
 
       max_concurrent_runs: 1
       timeout_seconds: 0
@@ -32,11 +30,13 @@ resources:
 
       tasks:
         - task_key: run_batch_inference
+          timeout_seconds: 0
           notebook_task:
             notebook_path: ./src/notebooks/09_batch_inference.py
             source: WORKSPACE
 
         - task_key: run_model_monitoring
+          timeout_seconds: 0
           depends_on:
             - task_key: run_batch_inference
           notebook_task:
@@ -44,6 +44,7 @@ resources:
             source: WORKSPACE
 
         - task_key: run_model_evaluation
+          timeout_seconds: 0
           depends_on:
             - task_key: run_model_monitoring
           notebook_task:
