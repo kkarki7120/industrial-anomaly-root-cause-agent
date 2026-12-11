@@ -47,6 +47,5 @@ resources:
 targets:
   dev:
     default: true
-    mode: development
     workspace:
       host: https://dbc-f2ee8039-666a.cloud.databricks.com
