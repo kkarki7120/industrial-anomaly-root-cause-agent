@@ -14,6 +14,9 @@ resources:
     machine_failure_batch_inference:
       name: machine-failure-batch-inference
 
+      max_concurrent_runs: 1
+      timeout_seconds: 0
+
       schedule:
         quartz_cron_expression: "0 0 6 * * ?"
         timezone_id: Asia/Katmandu
