@@ -1,0 +1,28 @@
+
+name: Bind Existing Databricks Job
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bind-job:
+    runs-on: ubuntu-latest
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Unbind development Job
+        run: |
+          databricks bundle deployment unbind machine_failure_batch_inference --target dev
+
+      - name: Bind original scheduled Job
+        run: |
+          databricks bundle deployment bind machine_failure_batch_inference 687285114450003 --target dev --auto-approve
