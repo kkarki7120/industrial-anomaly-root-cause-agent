@@ -1,0 +1,42 @@
+
+bundle:
+  name: industrial-anomaly-root-cause-agent
+
+workspace:
+  host: https://dbc-f2ee8039-666a.cloud.databricks.com
+
+sync:
+  include:
+    - src/notebooks/**
+
+resources:
+  jobs:
+    machine_failure_batch_inference:
+      name: machine-failure-batch-inference
+
+      tasks:
+        - task_key: run_batch_inference
+          notebook_task:
+            notebook_path: ./src/notebooks/09_batch_inference.py
+            source: WORKSPACE
+
+        - task_key: run_model_monitoring
+          depends_on:
+            - task_key: run_batch_inference
+          notebook_task:
+            notebook_path: ./src/notebooks/10_model_monitoring.py
+            source: WORKSPACE
+
+        - task_key: run_model_evaluation
+          depends_on:
+            - task_key: run_model_monitoring
+          notebook_task:
+            notebook_path: ./src/notebooks/11_model_evaluation.py
+            source: WORKSPACE
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-f2ee8039-666a.cloud.databricks.com

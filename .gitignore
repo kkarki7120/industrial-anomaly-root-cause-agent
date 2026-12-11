@@ -1,0 +1,25 @@
+
+# Databricks Asset Bundles
+.bundle/
+.databricks/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
