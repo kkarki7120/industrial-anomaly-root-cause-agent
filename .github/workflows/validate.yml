@@ -37,5 +37,5 @@ jobs:
       - name: Show bundle summary
         run: databricks bundle summary --target dev
 
-     # - name: Deploy Databricks bundle
-     #   run: databricks bundle deploy --target dev
+      - name: Deploy Databricks bundle
+        run: databricks bundle deploy --target dev
