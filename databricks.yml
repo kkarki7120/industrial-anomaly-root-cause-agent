@@ -14,6 +14,16 @@ resources:
     machine_failure_batch_inference:
       name: machine-failure-batch-inference
 
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Asia/Katmandu
+        pause_status: UNPAUSED
+
+      queue:
+        enabled: true
+
+      performance_target: PERFORMANCE_OPTIMIZED
+
       tasks:
         - task_key: run_batch_inference
           notebook_task:
