@@ -11,7 +11,7 @@ sync:
 
 resources:
   jobs:
-      machine_failure_batch_inference:
+    machine_failure_batch_inference:
       name: machine-failure-batch-inference
       parent_path: /Workspace/Users/kkarki7120@gmail.com
       max_concurrent_runs: 1
